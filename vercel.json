@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "functions": {
+    "src/app/api/**/*.ts": {
+      "maxDuration": 30
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/budgets/monitor",
+      "schedule": "0 8 * * *"
+    }
+  ]
+}

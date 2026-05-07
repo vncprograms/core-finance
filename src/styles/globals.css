@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== MODERN FINTECH BOLD DARK THEME ===== */
+
+/* CSS Custom Properties for consistent dark theme */
+:root {
+  /* Background Layers */
+  --bg-page: #0B0F14;
+  --bg-card: #11161D;
+  --bg-elevated: #151B23;
+  --bg-hover: #1A2029;
+  
+  /* Borders & Dividers */
+  --border-default: #1F2732;
+  --border-hover: #2A3441;
+  --border-focus: #3B82F6;
+  
+  /* Text Colors */
+  --text-primary: #E6EDF3;
+  --text-secondary: #8A94A6;
+  --text-muted: #64748B;
+  --text-inverse: #0B0F14;
+  
+  /* Brand Colors */
+  --accent-primary: #3B82F6;
+  --accent-primary-hover: #2563EB;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 0 20px rgb(59 130 246 / 0.15);
+  
+  /* Spacing Scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+}
+
+/* Base Styles */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Typography Scale */
+  h1 { @apply text-4xl font-bold; }
+  h2 { @apply text-3xl font-semibold; }
+  h3 { @apply text-2xl font-semibold; }
+  h4 { @apply text-xl font-semibold; }
+  h5 { @apply text-lg font-medium; }
+  h6 { @apply text-base font-medium; }
+}
+
+/* Component Styles */
+@layer components {
+  /* Premium Card */
+  .card {
+    @apply rounded-2xl border;
+    background-color: var(--bg-card);
+    border-color: var(--border-default);
+  }
+  
+  .card-elevated {
+    @apply card;
+    background-color: var(--bg-elevated);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .card-hover {
+    @apply card-elevated;
+    transition: all 150ms ease;
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    background-color: var(--bg-hover);
+  }
+  
+  /* Hero Section */
+  .hero-card {
+    @apply card-elevated;
+    padding: var(--space-xl);
+    background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
+    border: 1px solid var(--border-default);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, var(--accent-primary) 0%, transparent 70%);
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* Balance Display */
+  .balance-display {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-primary);
+    text-shadow: 0 0 20px rgb(16 185 129 / 0.1);
+  }
+  
+  .balance-display.large {
+    font-size: 3.5rem;
+  }
+  
+  /* Account Cards Grid */
+  .accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-lg);
+  }
+  
+  .account-card {
+    @apply card-hover;
+    padding: var(--space-lg);
+    position: relative;
+  }
+  
+  .account-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-primary), var(--success));
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  
+  .account-card:hover::after {
+    opacity: 1;
+  }
+  
+  /* Status Indicators */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+  
+  .status-dot.connected {
+    background-color: var(--success);
+    box-shadow: 0 0 8px rgb(16 185 129 / 0.4);
+  }
+  
+  .status-dot.error {
+    background-color: var(--danger);
+    box-shadow: 0 0 8px rgb(239 68 68 / 0.4);
+  }
+  
+  /* Button Styles */
+  .btn-primary {
+    @apply px-4 py-2 rounded-xl font-medium transition-all duration-150;
+    background-color: var(--accent-primary);
+    color: white;
+    border: 1px solid var(--accent-primary);
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--accent-primary-hover);
+    border-color: var(--accent-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .btn-secondary {
+    @apply px-4 py-2 rounded-xl font-medium transition-all duration-150;
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+  }
+  
+  .btn-secondary:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-hover);
+  }
+  
+  /* Text Styles */
+  .text-primary { color: var(--text-primary); }
+  .text-secondary { color: var(--text-secondary); }
+  .text-muted { color: var(--text-muted); }
+  .text-success { color: var(--success); }
+  .text-warning { color: var(--warning); }
+  .text-danger { color: var(--danger); }
+  
+  /* Sidebar Navigation */
+  .sidebar {
+    background-color: var(--bg-page);
+    border-right: 1px solid var(--border-default);
+  }
+  
+  .nav-item {
+    @apply px-3 py-2 rounded-lg transition-all duration-150;
+    color: var(--text-secondary);
+  }
+  
+  .nav-item:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+  
+  .nav-item.active {
+    background-color: var(--accent-primary);
+    color: white;
+  }
+  
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  .animate-slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

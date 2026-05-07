@@ -1,0 +1,75 @@
+# ===========================================
+# Core Finance - Environment Variables Template
+# ===========================================
+# Copy this content to .env.local and update with your actual values
+
+# Supabase Configuration
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key_here
+
+# App Configuration
+NEXT_PUBLIC_APP_NAME=Core Finance
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NODE_ENV=development
+
+# Plaid Configuration
+# Sandbox (default): use keys from Plaid Dashboard → Keys → Sandbox
+# Production: use keys from Plaid Dashboard → Keys → Production and set PLAID_ENV=production
+PLAID_CLIENT_ID=your_plaid_client_id_here
+PLAID_SECRET=your_plaid_secret_here
+PLAID_ENV=sandbox
+PLAID_REDIRECT_URI=
+
+# OpenAI Configuration (Optional - for AI features)
+NEXT_PUBLIC_OPENAI_API_KEY=your_openai_api_key_here
+OPENAI_API_KEY=your_openai_api_key_here
+
+# Email Configuration (IONOS SMTP - Production Setup)
+SMTP_HOST=smtp.ionos.com
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=your_smtp_username_here
+SMTP_PASS=your_smtp_password_here
+SMTP_FROM=noreply@example.com
+SMTP_REPLY_TO=support@example.com
+
+# Alternative SMTP Providers (if needed):
+# Gmail: smtp.gmail.com:587 (SMTP_SECURE=false)
+# SendGrid: smtp.sendgrid.net:587 (SMTP_SECURE=false)
+# Mailgun: smtp.mailgun.org:587 (SMTP_SECURE=false)
+# AWS SES: email-smtp.us-east-1.amazonaws.com:587 (SMTP_SECURE=false)
+
+# Clerk Authentication (Recommended - No Rate Limits!)
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key_here
+CLERK_SECRET_KEY=your_clerk_secret_key_here
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/clerk-auth
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/clerk-auth
+
+# Push Notifications (Optional)
+NEXT_PUBLIC_VAPID_PUBLIC_KEY=your_vapid_public_key
+VAPID_PRIVATE_KEY=your_vapid_private_key
+
+# Stripe Configuration
+STRIPE_SECRET_KEY=your_stripe_secret_key_here
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key_here
+STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret_here
+
+# Stripe Product and Price IDs (Create these in your Stripe Dashboard)
+STRIPE_PRO_PRODUCT_ID=prod_your_pro_product_id_here
+STRIPE_PREMIUM_PRODUCT_ID=prod_your_premium_product_id_here
+STRIPE_PRO_MONTHLY_PRICE_ID=price_your_pro_monthly_price_id_here
+STRIPE_PREMIUM_MONTHLY_PRICE_ID=price_your_premium_monthly_price_id_here
+
+# ===========================================
+# Instructions:
+# ===========================================
+# 1. Copy this content to .env.local
+# 2. Replace placeholder values with your actual credentials
+# 3. For Plaid production: set PLAID_ENV=production and use production keys (see PLAID_PRODUCTION_TESTING.md)
+# 4. Update NEXT_PUBLIC_APP_URL to your production domain
+# 5. Set up Stripe products and prices in your Stripe Dashboard
+# 6. Configure Stripe webhook endpoint: /api/stripe/webhook
+# 7. Never commit .env.local to version control
+# ===========================================
+
